@@ -160,3 +160,69 @@ class MainClass{
 
 
 
+
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Logistic {
+public:
+    virtual ~Logistic() = default;
+};
+
+class AirLogistic : public Logistic {
+public:
+    AirLogistic() {
+        cout << "AirLogistic initialized" << endl;
+    }
+};
+
+class RailLogistic : public Logistic {
+public:
+    RailLogistic() {
+        cout << "RailLogistic initialized" << endl;
+    }
+};
+
+class LogisticFactory {
+public:
+    static Logistic* getLogistic(string req) {
+
+        Logistic* l = nullptr;
+
+        if (req == "Air")
+            l = new AirLogistic();
+
+        if (req == "Rail")
+            l = new RailLogistic();
+
+        return l;
+    }
+};
+
+// Main Program
+int main() {
+
+    cout << "Enter req for Logistic:" << endl;
+
+    string r;
+    cin >> r;
+
+    Logistic* l = LogisticFactory::getLogistic(r);
+
+    if (l == nullptr)
+        cout << "Logistic not Available" << endl;
+    else
+        cout << "Success" << endl;
+
+    delete l;
+
+    return 0;
+}
+
+
+
+
+
