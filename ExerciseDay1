@@ -1,0 +1,55 @@
+Hands-on Implementation Exercises
+
+Participants can implement the following exercises in C++, C#, Python, Java or JavaScript.
+
+Exercise 1: Notification Factory : Beginner - 30 minutes
+Scenario: An enterprise application needs to send different types of notifications.
+Requirements:
+Create a common Notification abstraction.
+Implement EmailNotification, SMSNotification and PushNotification.
+Create an abstract notification creator.
+Implement three concrete creators.
+Call send() through the common abstraction.
+Add a WhatsApp notification creator without changing the original creator's business workflow.
+Expected output:
+Email notification sent
+SMS notification sent
+Push notification sent
+WhatsApp notification sent
+Expected design pattern: Factory Method.
+
+
+
+
+
+
+Participants can implement the following exercises in C++, C#, Python, Java or JavaScript.
+Exercise 5: Thread-safe Application Logger : Advanced - 60 minutes
+Scenario: Multiple software modules access a shared application logger.
+Requirements:
+Prevent unintended creation of multiple logger instances.
+Provide an instance access method.
+Verify that two access requests return the same instance.
+Test concurrent initialization using the appropriate concurrency model for the language.
+Ensure concurrent log operations do not corrupt the shared log state.
+For JavaScript, test concurrent asynchronous requests if initialization is asynchronous.
+Expected design pattern: Singleton.
+
+Test Cases
+Expected result
+Obtain two logger references
+Both identify the same instance
+Attempt direct construction in a language with private constructors
+Access rejected
+Concurrent initialization requests
+One successfully initialized shared instance
+Concurrent log writes
+All expected log entries preserved
+Application restart
+A new runtime-local instance may be created
+
+
+
+
+
+
