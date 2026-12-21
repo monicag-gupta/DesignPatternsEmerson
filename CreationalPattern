@@ -226,3 +226,146 @@ int main() {
 
 
 
+Abstract Factory Pattern
+
+
+using System;
+
+class Logistic { }
+
+class AirLogistic : Logistic
+{
+    public AirLogistic()
+    {
+        Console.WriteLine("AirLogistic initialized");
+    }
+}
+
+class RailLogistic : Logistic
+{
+    public RailLogistic()
+    {
+        Console.WriteLine("RailLogistic initialized");
+    }
+}
+
+class LogisticFactory
+{
+    public static Logistic getLogistic(string req)
+    {
+        Logistic l = null;
+
+        if (req == "Air")
+            l = new AirLogistic();
+
+        if (req == "Rail")
+            l = new RailLogistic();
+
+        return l;
+    }
+}
+
+class Payment
+{
+    public int amt;
+}
+
+class CCPayment : Payment
+{
+    public CCPayment()
+    {
+        Console.WriteLine("CC required");
+    }
+}
+
+class UPIPayment : Payment
+{
+    public UPIPayment()
+    {
+        Console.WriteLine("UPI required");
+    }
+}
+
+class PaymentFactory
+{
+    public static Payment getPayment(string req)
+    {
+        Payment p = null;
+
+        if (req == "CC")
+            p = new CCPayment();
+
+        if (req == "UPI")
+            p = new UPIPayment();
+
+        return p;
+    }
+}
+
+class AbstractFactoryLogistic
+{
+    Payment p;
+
+    public AbstractFactoryLogistic(int a, string pay, string log)
+    {
+        p = PaymentFactory.getPayment(pay);
+
+        if (p == null)
+        {
+            Console.WriteLine("Invalid Payment Scheme");
+            return;
+        }
+
+        p.amt = a;
+
+        Logistic l = LogisticFactory.getLogistic(log);
+
+        if (l == null)
+        {
+            Console.WriteLine("Logistic not Available");
+            return;
+        }
+
+        if ((l is AirLogistic) && p.amt > 1000)
+            Console.WriteLine("Happy to serve");
+
+        else if ((l is RailLogistic) && p.amt > 500)
+            Console.WriteLine("Happy to serve");
+
+        else
+            Console.WriteLine("No service available for you");
+    }
+}
+
+class MainClass
+{
+    public static void Main()
+    {
+        Console.WriteLine("Enter req for Logistic:");
+        string r = Console.ReadLine();
+
+        Console.WriteLine("Enter Payment Scheme:");
+        string p = Console.ReadLine();
+
+        Console.WriteLine("Enter amount you have:");
+
+        int i;
+
+        if (!int.TryParse(Console.ReadLine(), out i))
+        {
+            Console.WriteLine("Invalid amount");
+            return;
+        }
+
+        AbstractFactoryLogistic a =
+            new AbstractFactoryLogistic(i, p, r);
+    }
+}
+
+
+
+
+
+
+
+
