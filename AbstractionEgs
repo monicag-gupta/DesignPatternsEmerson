@@ -1,0 +1,84 @@
+C++
+
+class Payment {
+public:
+    virtual void pay(double amount) = 0;
+    virtual ~Payment() = default;
+};
+
+class UPI : public Payment {
+public:
+    void pay(double amount) override {
+        cout << "UPI payment: " << amount;
+    }
+};
+
+UPI upi;
+Payment& payment = upi;
+payment.pay(1000);
+
+ C#
+
+interface IPayment {
+    void Pay(double amount);
+}
+
+class UPI : IPayment {
+    public void Pay(double amount) {
+        Console.WriteLine("UPI payment: " + amount);
+    }
+}
+
+IPayment payment = new UPI();
+payment.Pay(1000);
+
+ Python
+
+from abc import ABC, abstractmethod
+
+class Payment(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+class UPI(Payment):
+    def pay(self, amount):
+        print("UPI payment:", amount)
+
+payment = UPI()
+payment.pay(1000)
+
+ JavaScript
+
+class Payment {
+    pay(amount) {
+        throw new Error("Implement pay()");
+    }
+}
+
+class UPI extends Payment {
+    pay(amount) {
+        console.log("UPI payment:", amount);
+    }
+}
+
+const payment = new UPI();
+payment.pay(1000);
+
+ Java
+
+interface Payment {
+    void pay(double amount);
+}
+
+class UPI implements Payment {
+    public void pay(double amount) {
+        System.out.println("UPI payment: " + amount);
+    }
+}
+
+// Inside main:
+Payment payment = new UPI();
+payment.pay(1000);
+
+ 
