@@ -125,3 +125,38 @@ console.log(s1.msg);
 
 
 
+
+
+Factory Pattern
+
+
+
+class Logistic{ }
+class AirLogistic:Logistic{
+    public AirLogistic(){System.Console.WriteLine("AirLogistic initialized");}
+}
+class RailLogistic:Logistic{
+    public RailLogistic(){System.Console.WriteLine("RailLogistic initialized");}
+}
+class LogisticFactory{
+    public static Logistic getLogistic(string req){ 
+        Logistic l=null;
+        if(req.Equals("Air")) l=new AirLogistic();
+        if(req.Equals("Rail")) l=new RailLogistic();
+        return l;
+    }
+}
+class MainClass{
+    public static void  Main(){
+        System.Console.WriteLine("Enter req for Logistic:");
+        string r= System.Console.ReadLine();
+        Logistic l= LogisticFactory.getLogistic(r);
+        if(l==null) 
+            System.Console.WriteLine("Logistic not Available");
+        else
+            System.Console.WriteLine("Success");
+    }
+}
+
+
+
