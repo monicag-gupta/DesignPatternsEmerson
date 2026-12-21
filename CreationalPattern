@@ -367,5 +367,55 @@ class MainClass
 
 
 
+Builder Pattern
+
+using System;
+
+class CPU{ public CPU(){Console.WriteLine("CPU Created");}}
+class Cores{public Cores(){Console.WriteLine("Cores Created");}}
+class Mem{public Mem(){Console.WriteLine("Mem Created");}}
+class JoyStick{public JoyStick(){Console.WriteLine("JoyStick Created");}}
+class Card{public Card(){Console.WriteLine("Card Created");}}
+class Mouse{public Mouse(){Console.WriteLine("Mouse Created");}}
+
+class BuildGameCon{
+    public BuildGameCon(string type)
+    {
+        if(type.Equals("Commercial")){
+            new CPU();
+            new Cores();
+            new Mem();
+            new JoyStick();
+            new Mouse();
+            new Card();
+        }
+        else if(type.Equals("Home")){
+            new CPU();
+            new Mem();
+            new Mouse();
+        }
+        else {
+            new CPU();
+            new Mouse();
+        }
+    }
+}
+
+class MainClass
+{
+    public static void Main()
+    {
+        Console.WriteLine("Enter type of Gaming Console:");
+        string t = Console.ReadLine();
+        BuildGameCon b=new BuildGameCon(t);
+
+    }
+}
+
+
+
+
+
+
 
 
