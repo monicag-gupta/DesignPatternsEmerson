@@ -1,0 +1,94 @@
+C++
+
+class BankAccount {
+private:
+    double balance = 0;
+
+public:
+    void deposit(double amount) {
+        if (amount > 0)
+            balance += amount;
+    }
+
+    double getBalance() const {
+        return balance;
+    }
+};
+
+BankAccount account;
+account.deposit(5000);
+// account.balance = 10000; // Error
+
+
+ C#
+
+class BankAccount {
+    private double balance;
+
+    public void Deposit(double amount) {
+        if (amount > 0)
+            balance += amount;
+    }
+
+    public double Balance {
+        get { return balance; }
+    }
+}
+
+// Inside Main:
+BankAccount account = new BankAccount();
+account.Deposit(5000);
+
+
+
+ Python
+
+class BankAccount: def init(self): self.__balance = 0
+def deposit(self, amount):
+    if amount > 0:
+        self.__balance += amount
+
+def get_balance(self):
+    return self.__balance
+account = BankAccount() account.deposit(5000) print(account.get_balance())
+
+ Java
+
+
+class BankAccount {
+    private double balance = 0;
+
+    public void deposit(double amount) {
+        if (amount > 0)
+            balance += amount;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+
+// Inside main:
+BankAccount account = new BankAccount();
+account.deposit(5000);
+
+ JavaScript
+
+class BankAccount {
+    #balance = 0;
+
+    deposit(amount) {
+        if (amount > 0)
+            this.#balance += amount;
+    }
+
+    get balance() {
+        return this.#balance;
+    }
+}
+
+const account = new BankAccount();
+account.deposit(5000);
+console.log(account.balance);
+
+ 
