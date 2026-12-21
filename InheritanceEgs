@@ -1,0 +1,91 @@
+C++
+
+class Employee {
+public:
+    void work() {
+        cout << "Employee working\n";
+    }
+};
+
+class Developer : public Employee {
+public:
+    void writeCode() {
+        cout << "Writing code\n";
+    }
+};
+
+Developer dev;
+dev.work();
+dev.writeCode();
+
+ C#
+
+class Employee {
+    public void Work() {
+        Console.WriteLine("Employee working");
+    }
+}
+
+class Developer : Employee {
+    public void WriteCode() {
+        Console.WriteLine("Writing code");
+    }
+}
+
+Developer dev = new Developer();
+dev.Work();
+dev.WriteCode();
+
+ Python
+
+class Employee:
+    def work(self):
+        print("Employee working")
+
+class Developer(Employee):
+    def write_code(self):
+        print("Writing code")
+
+dev = Developer()
+dev.work()
+dev.write_code()
+
+
+ Java
+
+class Employee {
+    void work() {
+        System.out.println("Employee working");
+    }
+}
+
+class Developer extends Employee {
+    void writeCode() {
+        System.out.println("Writing code");
+    }
+}
+
+// Inside main:
+Developer dev = new Developer();
+dev.work();
+dev.writeCode();
+
+ JS
+
+class Employee {
+    work() {
+        console.log("Employee working");
+    }
+}
+
+class Developer extends Employee {
+    writeCode() {
+        console.log("Writing code");
+    }
+}
+
+const dev = new Developer();
+dev.work();
+dev.writeCode();
+
+ 
