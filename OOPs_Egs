@@ -1,0 +1,64 @@
+/******************************************************************************
+
+                            Online C# Compiler.
+                Code, Compile, Run and Debug C# program online.
+Write your code in this editor and press "Run" button to execute it.
+
+*******************************************************************************/
+
+using System;
+class Hairy{}
+class Insect{
+    public Insect(){
+        Console.WriteLine("This is an Insect");
+    }
+}
+class Bony{}
+class Bird{
+    public Bird(){
+        Console.WriteLine("This is a birdy");
+    }
+}
+class FlyingAnimal{
+    public void wing(Hairy h){
+        new Insect();
+    }
+     public void wing(Bony h){
+        new Bird();
+    }
+}
+class Mammal{
+    public virtual void Hand(){
+        Console.WriteLine("Mammal's hand bones");
+    }
+}
+class Human :  Mammal{
+    public override void Hand(){
+        Console.WriteLine("Mammal's hand bones used to work");
+    }
+}
+class Bat :  Mammal{
+    public override void Hand(){
+        Console.WriteLine("Mammal's hand bones used to fly");
+    }
+}
+
+class HelloWorld {
+  static void Main() {
+      FlyingAnimal fa = new FlyingAnimal();
+      fa.wing(new Hairy());
+      fa.wing(new Bony());
+      Mammal m;
+      Console.WriteLine("Enter type of animal : Bat/Human:");
+      string s= Console.ReadLine();
+      if(s.Equals("Bat")){
+          m=new Bat();
+          m.Hand();
+      }
+      else{
+          m=new Human();
+          m.Hand();
+      }
+    Console.WriteLine("Hello World");
+  }
+}
