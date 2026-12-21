@@ -167,3 +167,44 @@ class BankAccount {
 
 
 
+
+using System;
+class BankAccount {
+    private double balance;
+    protected double ccLimit;
+
+    public void Deposit(double amount) {
+        if (amount > 0)
+            balance += amount;
+    }
+
+    public double Balance {
+        get { return balance; }
+    }
+    
+
+}
+class CreditCard : BankAccount{
+    public double CcLimit {
+        get { return ccLimit; }
+    }
+    public void defCcLimit(double d){
+        ccLimit=d;
+    }
+    
+}
+class AAA{
+    public static void Main(){
+        BankAccount account = new BankAccount();
+        account.Deposit(5000);
+        Console.WriteLine(account.Balance);
+        CreditCard account2 = new CreditCard();
+        account2.Deposit(5000);
+        Console.WriteLine(account2.Balance);
+        account2.defCcLimit(100);
+        Console.WriteLine(account2.CcLimit);
+    }
+}
+
+
+
