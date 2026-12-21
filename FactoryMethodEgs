@@ -1,0 +1,236 @@
+C++
+
+#include <iostream>
+#include <memory>
+using namespace std;
+
+// Product
+class Transport {
+public:
+    virtual void deliver() = 0;
+    virtual ~Transport() = default;
+};
+
+// Concrete products
+class Truck : public Transport {
+public:
+    void deliver() override {
+        cout << "Delivery by road\n";
+    }
+};
+
+class Ship : public Transport {
+public:
+    void deliver() override {
+        cout << "Delivery by sea\n";
+    }
+};
+
+// Creator
+class Logistics {
+public:
+    virtual unique_ptr<Transport>
+        createTransport() = 0;
+
+    void planDelivery() {
+        auto transport = createTransport();
+        transport->deliver();
+    }
+
+    virtual ~Logistics() = default;
+};
+
+// Concrete creators
+class RoadLogistics : public Logistics {
+public:
+    unique_ptr<Transport>
+    createTransport() override {
+        return make_unique<Truck>();
+    }
+};
+
+class SeaLogistics : public Logistics {
+public:
+    unique_ptr<Transport>
+    createTransport() override {
+        return make_unique<Ship>();
+    }
+};
+
+int main() {
+    RoadLogistics road;
+    SeaLogistics sea;
+
+    road.planDelivery();
+    sea.planDelivery();
+}
+
+ C#
+
+using System;
+
+interface ITransport {
+    void Deliver();
+}
+
+class Truck : ITransport {
+    public void Deliver() {
+        Console.WriteLine("Delivery by road");
+    }
+}
+
+class Ship : ITransport {
+    public void Deliver() {
+        Console.WriteLine("Delivery by sea");
+    }
+}
+
+abstract class Logistics {
+    public abstract ITransport CreateTransport();
+
+    public void PlanDelivery() {
+        CreateTransport().Deliver();
+    }
+}
+
+class RoadLogistics : Logistics {
+    public override ITransport CreateTransport() {
+        return new Truck();
+    }
+}
+
+class SeaLogistics : Logistics {
+    public override ITransport CreateTransport() {
+        return new Ship();
+    }
+}
+
+class Program {
+    static void Main() {
+        new RoadLogistics().PlanDelivery();
+        new SeaLogistics().PlanDelivery();
+    }
+}
+
+ Python
+
+from abc import ABC, abstractmethod
+
+class Transport(ABC):
+    @abstractmethod
+    def deliver(self):
+        pass
+
+class Truck(Transport):
+    def deliver(self):
+        print("Delivery by road")
+
+class Ship(Transport):
+    def deliver(self):
+        print("Delivery by sea")
+
+class Logistics(ABC):
+    @abstractmethod
+    def create_transport(self):
+        pass
+
+    def plan_delivery(self):
+        transport = self.create_transport()
+        transport.deliver()
+
+class RoadLogistics(Logistics):
+    def create_transport(self):
+        return Truck()
+
+class SeaLogistics(Logistics):
+    def create_transport(self):
+        return Ship()
+
+RoadLogistics().plan_delivery()
+SeaLogistics().plan_delivery()
+
+ Java
+
+interface Transport {
+    void deliver();
+}
+
+class Truck implements Transport {
+    public void deliver() {
+        System.out.println("Delivery by road");
+    }
+}
+
+class Ship implements Transport {
+    public void deliver() {
+        System.out.println("Delivery by sea");
+    }
+}
+
+abstract class Logistics {
+    abstract Transport createTransport();
+
+    void planDelivery() {
+        createTransport().deliver();
+    }
+}
+
+class RoadLogistics extends Logistics {
+    Transport createTransport() {
+        return new Truck();
+    }
+}
+
+class SeaLogistics extends Logistics {
+    Transport createTransport() {
+        return new Ship();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        new RoadLogistics().planDelivery();
+        new SeaLogistics().planDelivery();
+    }
+}
+
+ JS
+
+class Truck {
+    deliver() {
+        console.log("Delivery by road");
+    }
+}
+
+class Ship {
+    deliver() {
+        console.log("Delivery by sea");
+    }
+}
+
+class Logistics {
+    createTransport() {
+        throw new Error("Implement factory method");
+    }
+
+    planDelivery() {
+        this.createTransport().deliver();
+    }
+}
+
+class RoadLogistics extends Logistics {
+    createTransport() {
+        return new Truck();
+    }
+}
+
+class SeaLogistics extends Logistics {
+    createTransport() {
+        return new Ship();
+    }
+}
+
+new RoadLogistics().planDelivery();
+new SeaLogistics().planDelivery();
+
+ 
