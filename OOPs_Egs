@@ -208,3 +208,77 @@ class AAA{
 
 
 
+
+
+#include <iostream>
+using namespace std;
+
+// Interface
+class OS {
+public:
+    virtual void Others() = 0;
+    virtual void cmdLine() = 0;
+
+    virtual ~OS() = default;
+};
+
+// Abstract Class
+class LinuxOS : public OS {
+public:
+    virtual void Others() override = 0;
+
+    void cmdLine() override {
+        cout << "Terminal" << endl;
+    }
+};
+
+// Concrete Class
+class RedHat : public LinuxOS {
+public:
+    void Others() override {
+        cout << "Other Details" << endl;
+    }
+};
+
+// Concrete Class
+class WinOS : public OS {
+public:
+    void Others() override {
+        cout << "Other Details" << endl;
+    }
+
+    void cmdLine() override {
+        cout << "cmdLine" << endl;
+    }
+};
+
+// Main Program
+int main() {
+
+    // OS* o = new OS();  // Not allowed
+
+    OS* o = new RedHat();
+    o->Others();
+    o->cmdLine();
+
+    LinuxOS* linux = new RedHat();
+    linux->cmdLine();
+
+    WinOS* win = new WinOS();
+    win->cmdLine();
+
+    // Release dynamically allocated memory
+    delete o;
+    delete linux;
+    delete win;
+
+    return 0;
+}
+
+
+
+
+
+
+
+
