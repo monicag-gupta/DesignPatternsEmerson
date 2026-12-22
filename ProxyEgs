@@ -1,0 +1,198 @@
+C++
+
+#include <iostream>
+#include <memory>
+#include <string>
+using namespace std;
+
+class Image {
+public:
+    virtual void display() = 0;
+    virtual ~Image() = default;
+};
+
+class RealImage : public Image {
+private:
+    string filename;
+
+public:
+    explicit RealImage(string name)
+        : filename(name) {
+        cout << "Loading " << filename << endl;
+    }
+
+    void display() override {
+        cout << "Displaying " << filename << endl;
+    }
+};
+
+class ImageProxy : public Image {
+private:
+    string filename;
+    unique_ptr<RealImage> realImage;
+
+public:
+    explicit ImageProxy(string name)
+        : filename(name) {}
+
+    void display() override {
+        if (!realImage) {
+            realImage =
+                make_unique<RealImage>(filename);
+        }
+
+        realImage->display();
+    }
+};
+
+int main() {
+    ImageProxy image("photo.jpg");
+
+    image.display();
+    image.display();
+}
+// Only the first display() call creates the real image. The code simulates loading rather than reading actual image files.
+
+ C#
+
+interface IImage {
+    void Display();
+}
+
+class RealImage : IImage {
+    private readonly string filename;
+
+    public RealImage(string name) {
+        filename = name;
+        Console.WriteLine("Loading " + filename);
+    }
+
+    public void Display() =>
+        Console.WriteLine("Displaying " + filename);
+}
+
+class ImageProxy : IImage {
+    private readonly string filename;
+    private RealImage? image;
+
+    public ImageProxy(string name) {
+        filename = name;
+    }
+
+    public void Display() {
+        image ??= new RealImage(filename);
+        image.Display();
+    }
+}
+
+// Inside Main:
+IImage image = new ImageProxy("photo.jpg");
+image.Display();
+image.Display();
+
+// Only the first display() call creates the real image. The code simulates loading rather than reading actual image files.
+
+ Python
+
+class RealImage:
+    def __init__(self, filename):
+        self.filename = filename
+        print("Loading", filename)
+
+    def display(self):
+        print("Displaying", self.filename)
+
+class ImageProxy:
+    def __init__(self, filename):
+        self.filename = filename
+        self.real_image = None
+
+    def display(self):
+        if self.real_image is None:
+            self.real_image = RealImage(self.filename)
+
+        self.real_image.display()
+
+image = ImageProxy("photo.jpg")
+image.display()
+image.display()
+
+# Only the first display() call creates the real image. The code simulates loading rather than reading actual image files.
+
+ Java
+
+interface Image {
+    void display();
+}
+
+class RealImage implements Image {
+    private final String filename;
+
+    RealImage(String filename) {
+        this.filename = filename;
+        System.out.println("Loading " + filename);
+    }
+
+    public void display() {
+        System.out.println("Displaying " + filename);
+    }
+}
+
+class ImageProxy implements Image {
+    private final String filename;
+    private RealImage image;
+
+    ImageProxy(String filename) {
+        this.filename = filename;
+    }
+
+    public void display() {
+        if (image == null) {
+            image = new RealImage(filename);
+        }
+        image.display();
+    }
+}
+
+// Inside main:
+Image image = new ImageProxy("photo.jpg");
+
+image.display();
+image.display();
+
+ JS
+
+class RealImage {
+    constructor(filename) {
+        this.filename = filename;
+        console.log("Loading", filename);
+    }
+
+    display() {
+        console.log("Displaying", this.filename);
+    }
+}
+
+class ImageProxy {
+    constructor(filename) {
+        this.filename = filename;
+        this.realImage = null;
+    }
+
+    display() {
+        if (!this.realImage) {
+            this.realImage =
+                new RealImage(this.filename);
+        }
+
+        this.realImage.display();
+    }
+}
+
+const image = new ImageProxy("photo.jpg");
+
+image.display();
+image.display();
+
+ 
+
