@@ -1,0 +1,216 @@
+C++
+
+#include <iostream>
+using namespace std;
+
+class Television {
+public:
+    void on() {
+        cout << "Television ON\n";
+    }
+};
+
+class SoundSystem {
+public:
+    void on() {
+        cout << "Sound system ON\n";
+    }
+};
+
+class Lights {
+public:
+    void dim() {
+        cout << "Lights dimmed\n";
+    }
+};
+
+class MediaPlayer {
+public:
+    void play() {
+        cout << "Movie playing\n";
+    }
+};
+
+class HomeTheatreFacade {
+private:
+    Television tv;
+    SoundSystem sound;
+    Lights lights;
+    MediaPlayer player;
+
+public:
+    void watchMovie() {
+        tv.on();
+        sound.on();
+        lights.dim();
+        player.play();
+    }
+};
+
+int main() {
+    HomeTheatreFacade theatre;
+    theatre.watchMovie();
+}
+
+ C#
+
+class Television {
+    public void On() =>
+        Console.WriteLine("Television ON");
+}
+
+class SoundSystem {
+    public void On() =>
+        Console.WriteLine("Sound system ON");
+}
+
+class Lights {
+    public void Dim() =>
+        Console.WriteLine("Lights dimmed");
+}
+
+class MediaPlayer {
+    public void Play() =>
+        Console.WriteLine("Movie playing");
+}
+
+class HomeTheatreFacade {
+    private readonly Television tv = new();
+    private readonly SoundSystem sound = new();
+    private readonly Lights lights = new();
+    private readonly MediaPlayer player = new();
+
+    public void WatchMovie() {
+        tv.On();
+        sound.On();
+        lights.Dim();
+        player.Play();
+    }
+}
+
+// Inside Main:
+new HomeTheatreFacade().WatchMovie();
+
+
+ Python
+
+
+class Television:
+    def on(self):
+        print("Television ON")
+
+class SoundSystem:
+    def on(self):
+        print("Sound system ON")
+
+class Lights:
+    def dim(self):
+        print("Lights dimmed")
+
+class MediaPlayer:
+    def play(self):
+        print("Movie playing")
+
+class HomeTheatreFacade:
+    def __init__(self):
+        self.tv = Television()
+        self.sound = SoundSystem()
+        self.lights = Lights()
+        self.player = MediaPlayer()
+
+    def watch_movie(self):
+        self.tv.on()
+        self.sound.on()
+        self.lights.dim()
+        self.player.play()
+
+HomeTheatreFacade().watch_movie()
+
+ Java
+
+class Television {
+    void on() {
+        System.out.println("Television ON");
+    }
+}
+
+class SoundSystem {
+    void on() {
+        System.out.println("Sound system ON");
+    }
+}
+
+class Lights {
+    void dim() {
+        System.out.println("Lights dimmed");
+    }
+}
+
+class MediaPlayer {
+    void play() {
+        System.out.println("Movie playing");
+    }
+}
+
+class HomeTheatreFacade {
+    private final Television tv = new Television();
+    private final SoundSystem sound = new SoundSystem();
+    private final Lights lights = new Lights();
+    private final MediaPlayer player = new MediaPlayer();
+
+    void watchMovie() {
+        tv.on();
+        sound.on();
+        lights.dim();
+        player.play();
+    }
+}
+
+// Inside main:
+new HomeTheatreFacade().watchMovie();
+
+ JS
+
+class Television {
+    on() {
+        console.log("Television ON");
+    }
+}
+
+class SoundSystem {
+    on() {
+        console.log("Sound system ON");
+    }
+}
+
+class Lights {
+    dim() {
+        console.log("Lights dimmed");
+    }
+}
+
+class MediaPlayer {
+    play() {
+        console.log("Movie playing");
+    }
+}
+
+class HomeTheatreFacade {
+    constructor() {
+        this.tv = new Television();
+        this.sound = new SoundSystem();
+        this.lights = new Lights();
+        this.player = new MediaPlayer();
+    }
+
+    watchMovie() {
+        this.tv.on();
+        this.sound.on();
+        this.lights.dim();
+        this.player.play();
+    }
+}
+
+new HomeTheatreFacade().watchMovie();
+
+ 
