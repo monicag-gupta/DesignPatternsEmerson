@@ -1,0 +1,212 @@
+C++
+
+#include <iostream>
+#include <vector>
+#include <memory>
+using namespace std;
+
+class Component {
+public:
+    virtual int getSize() const = 0;
+    virtual ~Component() = default;
+};
+
+class File : public Component {
+private:
+    int size;
+
+public:
+    explicit File(int size) : size(size) {}
+
+    int getSize() const override {
+        return size;
+    }
+};
+
+class Folder : public Component {
+private:
+    vector<unique_ptr<Component>> children;
+
+public:
+    void add(unique_ptr<Component> child) {
+        children.push_back(move(child));
+    }
+
+    int getSize() const override {
+        int total = 0;
+
+        for (const auto& child : children) {
+            total += child->getSize();
+        }
+
+        return total;
+    }
+};
+
+int main() {
+    auto root = make_unique<Folder>();
+    auto documents = make_unique<Folder>();
+
+    documents->add(make_unique<File>(2));
+    documents->add(make_unique<File>(1));
+
+    root->add(move(documents));
+    root->add(make_unique<File>(4));
+    root->add(make_unique<File>(3));
+
+    cout << root->getSize() << " MB";
+}
+
+ C#
+
+using System.Collections.Generic;
+using System.Linq;
+
+interface IComponent {
+    int GetSize();
+}
+
+class File : IComponent {
+    private readonly int size;
+
+    public File(int size) {
+        this.size = size;
+    }
+
+    public int GetSize() => size;
+}
+
+class Folder : IComponent {
+    private readonly List<IComponent> children = new();
+
+    public void Add(IComponent component) =>
+        children.Add(component);
+
+    public int GetSize() =>
+        children.Sum(c => c.GetSize());
+}
+
+// Inside Main:
+var root = new Folder();
+var docs = new Folder();
+
+docs.Add(new File(2));
+docs.Add(new File(1));
+
+root.Add(docs);
+root.Add(new File(4));
+root.Add(new File(3));
+
+Console.WriteLine(root.GetSize());
+
+ Python
+
+class File: def init(self, size): self.size = size
+def get_size(self):
+    return self.size
+class Folder: def init(self): self.children = []
+def add(self, component):
+    self.children.append(component)
+
+def get_size(self):
+    return sum(c.get_size()
+               for c in self.children)
+root = Folder() docs = Folder()
+docs.add(File(2)) docs.add(File(1))
+root.add(docs) root.add(File(4)) root.add(File(3))
+print(root.get_size(), "MB")
+
+ Java
+
+import java.util.ArrayList;
+import java.util.List;
+
+interface Component {
+    int getSize();
+}
+
+class File implements Component {
+    private final int size;
+
+    File(int size) {
+        this.size = size;
+    }
+
+    public int getSize() {
+        return size;
+    }
+}
+
+class Folder implements Component {
+    private final List<Component> children =
+        new ArrayList<>();
+
+    void add(Component component) {
+        children.add(component);
+    }
+
+    public int getSize() {
+        int total = 0;
+
+        for (Component c : children) {
+            total += c.getSize();
+        }
+
+        return total;
+    }
+}
+
+// Inside main:
+Folder root = new Folder();
+Folder docs = new Folder();
+
+docs.add(new File(2));
+docs.add(new File(1));
+
+root.add(docs);
+root.add(new File(4));
+root.add(new File(3));
+
+System.out.println(root.getSize());
+
+ JS
+
+class File {
+    constructor(size) {
+        this.size = size;
+    }
+
+    getSize() {
+        return this.size;
+    }
+}
+
+class Folder {
+    constructor() {
+        this.children = [];
+    }
+
+    add(component) {
+        this.children.push(component);
+    }
+
+    getSize() {
+        return this.children.reduce(
+            (total, c) => total + c.getSize(), 0
+        );
+    }
+}
+
+const root = new Folder();
+const docs = new Folder();
+
+docs.add(new File(2));
+docs.add(new File(1));
+
+root.add(docs);
+root.add(new File(4));
+root.add(new File(3));
+
+console.log(root.getSize(), "MB");
+
+ 
