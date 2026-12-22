@@ -1,0 +1,24 @@
+using System;
+abstract class Theme{public abstract void display();}
+class StaticTheme:Theme{public override void display(){Console.WriteLine("Static Theme");}}
+class LiveTheme:Theme{public override void display(){Console.WriteLine("Live Theme");}}
+class NatureTheme:Theme{public override void display(){Console.WriteLine("Nature Theme");}}
+class Mobile{
+    public Theme theme;
+    public Mobile(){}
+    public Mobile(Theme t){theme=t;}
+    public void setTheme(Theme t){theme=t;}
+    public void UseTheme(){theme.display();}
+}
+class MainClass{
+    public static void Main(){
+        Theme st=new StaticTheme();
+        Theme lt=new LiveTheme();
+        Theme nt=new NatureTheme();
+        Mobile m1=new Mobile(st);
+        m1.UseTheme();
+        m1.setTheme(lt);
+        m1.UseTheme();
+        
+    }
+}
