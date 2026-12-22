@@ -1,0 +1,279 @@
+using System;
+using System.Collections.Generic;
+
+class TreeType{
+    public string Name { get; private set; }
+    public TreeType(string name)
+    {
+        Name = name;
+    }
+}
+
+class TreeFactory
+{
+    private readonly Dictionary<string, TreeType> cache =
+        new Dictionary<string, TreeType>();
+
+    public TreeType GetType(string name)
+    {
+        TreeType type;
+
+        if (!cache.TryGetValue(name, out type))
+        {
+            type = new TreeType(name);
+            cache[name] = type;
+        }
+
+        return type;
+    }
+
+    public int Count
+    {
+        get
+        {
+            return cache.Count;
+        }
+    }
+}
+
+class Tree
+{
+    public int X { get; private set; }
+    public int Y { get; private set; }
+    public TreeType Type { get; private set; }
+
+    public Tree(int x, int y, TreeType type)
+    {
+        X = x;
+        Y = y;
+        Type = type;
+    }
+}
+
+class MainClass
+{
+    public static void Main()
+    {
+        TreeFactory factory = new TreeFactory();
+
+        Tree t1 = new Tree(10, 20, factory.GetType("Pine"));
+        Tree t2 = new Tree(30, 40, factory.GetType("Pine"));
+        Tree t3 = new Tree(50, 60, factory.GetType("Oak"));
+
+        Console.WriteLine("Total trees: 3");
+        Console.WriteLine("Unique tree types: " + factory.Count);
+
+        Console.WriteLine("Shared Pine object: " +
+            Object.ReferenceEquals(t1.Type, t2.Type));
+    }
+}
+
+
+
+
+
+
+C++
+
+#include <iostream>
+#include <memory>
+#include <string>
+#include <unordered_map>
+using namespace std;
+
+// Shared intrinsic state
+class TreeType {
+public:
+    const string name;
+
+    explicit TreeType(string n) : name(n) {}
+};
+
+class TreeFactory {
+private:
+    unordered_map<string,
+        shared_ptr<const TreeType>> cache;
+
+public:
+    shared_ptr<const TreeType> getType(string name) {
+        auto found = cache.find(name);
+
+        if (found != cache.end())
+            return found->second;
+
+        auto type = make_shared<const TreeType>(name);
+        cache.emplace(name, type);
+
+        return type;
+    }
+
+    size_t count() const {
+        return cache.size();
+    }
+};
+
+// Individual extrinsic state
+struct Tree {
+    int x, y;
+    shared_ptr<const TreeType> type;
+
+    void draw() const {
+        cout << type->name << " at "
+             << x << ", " << y << endl;
+    }
+};
+
+int main() {
+    TreeFactory factory;
+
+    Tree t1{10, 20, factory.getType("Pine")};
+    Tree t2{30, 40, factory.getType("Pine")};
+    Tree t3{50, 60, factory.getType("Oak")};
+
+    t1.draw();
+    t2.draw();
+    t3.draw();
+
+    cout << "Shared types: " << factory.count();
+}
+
+ C#
+
+using System.Collections.Generic;
+
+record TreeType(string Name);
+
+class TreeFactory {
+    private readonly Dictionary<string, TreeType>
+        cache = new();
+
+    public TreeType GetType(string name) {
+        if (!cache.TryGetValue(name, out var type)) {
+            type = new TreeType(name);
+            cache[name] = type;
+        }
+        return type;
+    }
+
+    public int Count => cache.Count;
+}
+
+record Tree(int X, int Y, TreeType Type);
+
+// Inside Main:
+var factory = new TreeFactory();
+
+var t1 = new Tree(10, 20, factory.GetType("Pine"));
+var t2 = new Tree(30, 40, factory.GetType("Pine"));
+var t3 = new Tree(50, 60, factory.GetType("Oak"));
+
+Console.WriteLine(factory.Count);
+
+ Python
+
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class TreeType:
+    name: str
+
+class TreeFactory:
+    def __init__(self):
+        self.cache = {}
+
+    def get_type(self, name):
+        if name not in self.cache:
+            self.cache[name] = TreeType(name)
+
+        return self.cache[name]
+
+@dataclass
+class Tree:
+    x: int
+    y: int
+    tree_type: TreeType
+
+factory = TreeFactory()
+
+t1 = Tree(10, 20, factory.get_type("Pine"))
+t2 = Tree(30, 40, factory.get_type("Pine"))
+t3 = Tree(50, 60, factory.get_type("Oak"))
+
+print(len(factory.cache))
+print(t1.tree_type is t2.tree_type)
+
+ Java
+
+import java.util.HashMap;
+import java.util.Map;
+
+record TreeType(String name) {}
+
+class TreeFactory {
+    private final Map<String, TreeType> cache =
+        new HashMap<>();
+
+    TreeType getType(String name) {
+        return cache.computeIfAbsent(
+            name, TreeType::new
+        );
+    }
+
+    int count() {
+        return cache.size();
+    }
+}
+
+record Tree(int x, int y, TreeType type) {}
+
+// Inside main:
+TreeFactory factory = new TreeFactory();
+
+Tree t1 = new Tree(10, 20, factory.getType("Pine"));
+Tree t2 = new Tree(30, 40, factory.getType("Pine"));
+Tree t3 = new Tree(50, 60, factory.getType("Oak"));
+
+System.out.println(factory.count());
+
+ JS
+
+class TreeFactory {
+    #cache = new Map();
+
+    getType(name) {
+        if (!this.#cache.has(name)) {
+            this.#cache.set(
+                name, Object.freeze({ name })
+            );
+        }
+
+        return this.#cache.get(name);
+    }
+
+    get count() {
+        return this.#cache.size;
+    }
+}
+
+class Tree {
+    constructor(x, y, type) {
+        this.x = x;
+        this.y = y;
+        this.type = type;
+    }
+}
+
+const factory = new TreeFactory();
+
+const t1 = new Tree(10, 20, factory.getType("Pine"));
+const t2 = new Tree(30, 40, factory.getType("Pine"));
+const t3 = new Tree(50, 60, factory.getType("Oak"));
+
+console.log(factory.count);
+console.log(t1.type === t2.type);
+
+ 
+
+
+
+
