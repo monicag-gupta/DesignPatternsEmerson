@@ -1,0 +1,39 @@
+using System;
+class Contact{
+    public void Calls(){
+        Console.WriteLine("Make Calls");
+    }
+    public void contacts(){
+        Console.WriteLine("Contacts list");
+    }
+    public void SMS(){
+        Console.WriteLine("Messaging Services");
+    }
+}
+interface IApp{}
+class WhatsAPP:IApp{
+    public void WhatsApp(){
+        Console.WriteLine("WhatsApp Application");
+    }
+    public void WACalls(){
+        Console.WriteLine("Make WACalls");
+    }
+    public void WAMsgs(){
+        Console.WriteLine("WA Msg services");
+    }
+}
+class Mobile{
+    
+    public Contact c=new Contact();
+    public IApp app=new WhatsAPP();
+    
+    
+}
+class MainClass{
+    public static void Main(){
+        Mobile m1=new Mobile();
+        m1.app.WACalls();
+    }
+}
+
+
