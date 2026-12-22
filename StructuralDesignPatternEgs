@@ -215,6 +215,45 @@ class MainClass{
 
 
 
+using System;
+class Television {
+    public void On() => Console.WriteLine("Television ON");
+}
+class SoundSystem {
+    public void On() =>  Console.WriteLine("Sound system ON");
+}
+class Lights {
+    public void Dim() => Console.WriteLine("Lights dimmed");
+}
+class MediaPlayer {
+    public void Play() => Console.WriteLine("Movie playing");
+}
+class HomeTheatreFacade {
+    private readonly Television tv = new();
+    private readonly SoundSystem sound = new();
+    private readonly Lights lights = new();
+    private readonly MediaPlayer player = new();
+    public void WatchMovie() {
+        tv.On();
+        sound.On();
+        lights.Dim();
+        player.Play();
+    }
+}
+class MainClass{
+    public static void Main(){
+        new HomeTheatreFacade().WatchMovie();
+    }
+}
+
+
+
+
+
+
+
+
+
 
 
 
