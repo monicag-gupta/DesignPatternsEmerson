@@ -30,3 +30,150 @@ Control access to restricted records and load expensive resources on demand
 
 
 
+
+
+The following lab exercises can also be implemented in C#, Python, Java and JavaScript. C++ is the primary language for demonstrating interfaces, ownership, virtual functions and composition.
+Exercise 1: Adapter — Banking system integration
+Beginner : 30 minutes
+Problem statement: A banking application expects a transaction interface called transfer(). A legacy banking API exposes a method called sendMoney().
+Requirements
+Define a BankingService abstract class.
+Implement the legacy banking API.
+Create a BankingAdapter using composition.
+Translate transfer() into sendMoney().
+Demonstrate that existing client code does not need modification.
+Acceptance criteria
+Calling transfer(5000) delegates to sendMoney(5000).
+The adapter implements the expected interface.
+The legacy class remains unchanged.
+
+
+
+
+Exercise 2: Bridge — Notification formats and channels
+Intermediate : 45 minutes
+Problem statement: A notification application supports standard and emergency notifications. Each can be delivered through email, SMS or push notification channels.
+Requirements
+Create an INotificationChannel interface.
+Implement email, SMS and push channels.
+Create a Notification abstraction.
+Implement standard and emergency notification classes.
+Inject any channel into either notification type.
+Expected output
+Standard notification sent through Email
+Emergency notification sent through SMS
+Emergency notification sent through Push
+Challenge: Add a WhatsApp channel without changing the standard or emergency notification classes.
+
+
+
+
+Exercise 4: Decorator — Data processing pipeline
+Intermediate: 45 minutes
+Problem statement: An application processes data and should support optional compression, encryption and logging.
+Requirements
+Create an IDataProcessor abstraction.
+Implement BasicDataProcessor., Implement CompressionDecorator., Implement EncryptionDecorator., Implement LoggingDecorator.
+Support dynamically constructing different processing pipelines.
+Conceptual construction
+auto processor = make_unique<BasicDataProcessor>();
+// In practice declare processor as // unique_ptr<IDataProcessor> before wrapping it.
+processor = ...; // Add appropriate decorators
+A suitable polymorphic ownership declaration would be:
+std::unique_ptr<IDataProcessor> processor =
+    std::make_unique<BasicDataProcessor>();
+processor = std::make_unique<LoggingDecorator>(    std::move(processor) );
+Expected execution sequence
+Logging started, Processing original data, Compressing data, Encrypting data, Logging completed
+The exact sequence depends on the wrapper ordering and whether each decorator acts before or after delegation.
+Challenge: Demonstrate how changing the order of decorators changes the sequence of operations. Simulate encryption initially; do not implement production cryptography from scratch.
+
+
+
+Exercise 5: Façade — Travel booking system
+Intermediate: 45 minutes
+A travel portal needs to coordinate flights, hotels and car rentals through one booking operation.
+Requirements
+Implement FlightService., Implement HotelService., Implement CarRentalService., Create TravelBookingFacade., Implement bookHoliday().
+Simulate one service failing and define how the application should respond.
+Suggested C++ implementation structure
+class TravelBookingFacade {
+private:
+    FlightService flight;    HotelService hotel;    CarRentalService car;
+public:
+    void bookHoliday() {
+        flight.book();        hotel.reserve();        car.reserve();
+    }
+};
+Expected output
+Flight booking confirmed
+Hotel booking confirmed
+Car rental confirmed
+Holiday package successfully booked
+Advanced challenge: If the hotel reservation fails after the flight booking, implement an appropriate simulated compensation mechanism.
+
+
+
+
+Exercise 7: Proxy — Role-based document access
+Intermediate : 45 minutes
+An enterprise document management application needs to restrict access based on roles.
+Requirements
+Create an IDocument abstraction.
+Implement RealDocument.
+Implement DocumentProxy.
+Check the user's permissions before forwarding the request.
+Record permitted and denied access attempts.
+Add lazy loading so the expensive real document is created only after an authorized request.
+Challenge: Ensure that a denied request does not initialize the real document.
+
+
+
+
+Access matrix
+
+Document
+Employee
+Manager
+Admin
+Employee handbook
+Allowed
+Allowed
+Allowed
+Team performance report
+Denied
+Allowed
+Allowed
+System configuration
+Denied
+Denied
+Allowed
+
+class IDocument {
+public:
+    virtual void read() = 0;
+    virtual ~IDocument() = default;
+};
+
+class RealDocument : public IDocument {
+public:
+    void read() override {
+        cout << "Displaying document";
+    }
+};
+
+// TODO:
+// Implement DocumentProxy with:
+// 1. Validated authorization context
+// 2. Access control rules
+// 3. Lazy initialization
+// 4. Audit logging
+
+
+
+
+
+
+
+
+
