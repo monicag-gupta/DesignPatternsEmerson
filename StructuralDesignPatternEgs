@@ -250,6 +250,83 @@ class MainClass{
 
 
 
+using System;
+using System.Collections.Generic;
+
+class TreeType{
+    public string Name { get; private set; }
+    public TreeType(string name)
+    {
+        Name = name;
+    }
+}
+
+class TreeFactory
+{
+    private readonly Dictionary<string, TreeType> cache =
+        new Dictionary<string, TreeType>();
+
+    public TreeType GetType(string name)
+    {
+        TreeType type;
+
+        if (!cache.TryGetValue(name, out type))
+        {
+            type = new TreeType(name);
+            cache[name] = type;
+        }
+
+        return type;
+    }
+
+    public int Count
+    {
+        get
+        {
+            return cache.Count;
+        }
+    }
+}
+
+class Tree
+{
+    public int X { get; private set; }
+    public int Y { get; private set; }
+    public TreeType Type { get; private set; }
+
+    public Tree(int x, int y, TreeType type)
+    {
+        X = x;
+        Y = y;
+        Type = type;
+    }
+}
+
+class MainClass
+{
+    public static void Main()
+    {
+        TreeFactory factory = new TreeFactory();
+
+        Tree t1 = new Tree(10, 20, factory.GetType("Pine"));
+        Tree t2 = new Tree(30, 40, factory.GetType("Pine"));
+        Tree t3 = new Tree(50, 60, factory.GetType("Oak"));
+
+        Console.WriteLine("Total trees: 3");
+        Console.WriteLine("Unique tree types: " + factory.Count);
+
+        Console.WriteLine("Shared Pine object: " +
+            Object.ReferenceEquals(t1.Type, t2.Type));
+    }
+}
+
+
+
+
+
+
+
+
 
 
 
