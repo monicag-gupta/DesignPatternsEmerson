@@ -1,0 +1,216 @@
+C++
+
+#include <iostream>
+#include <memory>
+#include <string>
+#include <utility>
+using namespace std;
+
+class Coffee {
+public:
+    virtual string description() const = 0;
+    virtual int cost() const = 0;
+    virtual ~Coffee() = default;
+};
+
+class BasicCoffee : public Coffee {
+public:
+    string description() const override {
+        return "Basic coffee";
+    }
+
+    int cost() const override {
+        return 100;
+    }
+};
+
+class CoffeeDecorator : public Coffee {
+protected:
+    unique_ptr<Coffee> coffee;
+
+public:
+    explicit CoffeeDecorator(unique_ptr<Coffee> c)
+        : coffee(move(c)) {}
+};
+
+class MilkDecorator : public CoffeeDecorator {
+public:
+    using CoffeeDecorator::CoffeeDecorator;
+
+    string description() const override {
+        return coffee->description() + ", Milk";
+    }
+
+    int cost() const override {
+        return coffee->cost() + 30;
+    }
+};
+
+class ChocolateDecorator : public CoffeeDecorator {
+public:
+    using CoffeeDecorator::CoffeeDecorator;
+
+    string description() const override {
+        return coffee->description() + ", Chocolate";
+    }
+
+    int cost() const override {
+        return coffee->cost() + 40;
+    }
+};
+
+int main() {
+    unique_ptr<Coffee> coffee =
+        make_unique<BasicCoffee>();
+
+    coffee = make_unique<MilkDecorator>(move(coffee));
+    coffee = make_unique<ChocolateDecorator>(move(coffee));
+
+    cout << coffee->description() << endl;
+    cout << coffee->cost();
+}
+
+ C#
+
+interface ICoffee {
+    int Cost();
+}
+
+class BasicCoffee : ICoffee {
+    public int Cost() => 100;
+}
+
+class MilkDecorator : ICoffee {
+    private readonly ICoffee coffee;
+
+    public MilkDecorator(ICoffee coffee) {
+        this.coffee = coffee;
+    }
+
+    public int Cost() => coffee.Cost() + 30;
+}
+
+class ChocolateDecorator : ICoffee {
+    private readonly ICoffee coffee;
+
+    public ChocolateDecorator(ICoffee coffee) {
+        this.coffee = coffee;
+    }
+
+    public int Cost() => coffee.Cost() + 40;
+}
+
+// Inside Main:
+ICoffee coffee = new BasicCoffee();
+
+coffee = new MilkDecorator(coffee);
+coffee = new ChocolateDecorator(coffee);
+
+Console.WriteLine(coffee.Cost());
+
+ 
+Python
+
+class BasicCoffee:
+    def cost(self):
+        return 100
+
+class MilkDecorator:
+    def __init__(self, coffee):
+        self.coffee = coffee
+
+    def cost(self):
+        return self.coffee.cost() + 30
+
+class ChocolateDecorator:
+    def __init__(self, coffee):
+        self.coffee = coffee
+
+    def cost(self):
+        return self.coffee.cost() + 40
+
+coffee = BasicCoffee()
+coffee = MilkDecorator(coffee)
+coffee = ChocolateDecorator(coffee)
+print(coffee.cost())
+
+ Java
+
+interface Coffee {
+    int cost();
+}
+
+class BasicCoffee implements Coffee {
+    public int cost() {
+        return 100;
+    }
+}
+
+class MilkDecorator implements Coffee {
+    private final Coffee coffee;
+
+    MilkDecorator(Coffee coffee) {
+        this.coffee = coffee;
+    }
+
+    public int cost() {
+        return coffee.cost() + 30;
+    }
+}
+
+class ChocolateDecorator implements Coffee {
+    private final Coffee coffee;
+
+    ChocolateDecorator(Coffee coffee) {
+        this.coffee = coffee;
+    }
+
+    public int cost() {
+        return coffee.cost() + 40;
+    }
+}
+
+// Inside main:
+Coffee coffee = new BasicCoffee();
+
+coffee = new MilkDecorator(coffee);
+coffee = new ChocolateDecorator(coffee);
+
+System.out.println(coffee.cost());
+
+ JS
+
+class BasicCoffee {
+    cost() {
+        return 100;
+    }
+}
+
+class MilkDecorator {
+    constructor(coffee) {
+        this.coffee = coffee;
+    }
+
+    cost() {
+        return this.coffee.cost() + 30;
+    }
+}
+
+class ChocolateDecorator {
+    constructor(coffee) {
+        this.coffee = coffee;
+    }
+
+    cost() {
+        return this.coffee.cost() + 40;
+    }
+}
+
+let coffee = new BasicCoffee();
+
+coffee = new MilkDecorator(coffee);
+coffee = new ChocolateDecorator(coffee);
+
+console.log(coffee.cost());
+
+ 
