@@ -1,0 +1,91 @@
+using System;
+interface IPayment {
+    void Pay(double amount);
+}
+class Wallet{
+    public void walletpayment(double amt){
+        Console.WriteLine("Paid from wallet: {0}",amt);
+    }
+}
+class Bank : IPayment{
+    public void Pay(double amount){
+        Console.WriteLine("Paid from Bank: {0}",amount);
+    }
+}
+class WalletAdapter:IPayment{
+    Wallet w=new Wallet();
+    public void Pay(double amount){
+        w.walletpayment(amount);
+    }
+}
+
+class irctc{
+    IPayment pay;
+    public irctc(IPayment p){pay=p;}
+    public void payment(double amt){
+        pay.Pay(amt);
+    }
+}
+class MainClass{
+    public static void Main(){
+        irctc a1=new irctc(new Bank());
+        a1.payment(1000);
+        irctc a2=new irctc(new WalletAdaptor());
+        a2.payment(10000);
+    }
+}
+
+
+
+
+
+
+using System;
+interface IDevice {
+    void TurnOn();
+    void SetVolume(int level);
+}
+
+class TV : IDevice {
+    public void TurnOn() =>
+        Console.WriteLine("TV turned on");
+
+    public void SetVolume(int level) =>
+        Console.WriteLine("TV volume: " + level);
+}
+
+class Radio : IDevice {
+    public void TurnOn() =>
+        Console.WriteLine("Radio turned on");
+
+    public void SetVolume(int level) =>
+        Console.WriteLine("Radio volume: " + level);
+}
+
+class Remote {
+    protected readonly IDevice device;
+
+    public Remote(IDevice device) {
+        this.device = device;
+    }
+
+    public void PowerOn() => device.TurnOn();
+}
+
+class AdvancedRemote : Remote {
+    public AdvancedRemote(IDevice device)
+        : base(device) {}
+
+    public void Mute() => device.SetVolume(0);
+}
+
+class MainClass{
+    public static void Main(){
+        new Remote(new TV()).PowerOn();
+
+        var advanced = new AdvancedRemote(new Radio());
+        advanced.PowerOn();
+        advanced.Mute();
+}
+}
+
