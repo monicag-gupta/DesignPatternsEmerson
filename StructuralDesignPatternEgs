@@ -363,6 +363,30 @@ class MainClass{
 
 
 
+using System;
+class Google{
+    public string search(string query){
+        query += " Searched on web and AI. Results are given here ";
+        return query;
+    }
+}
+class ProxyGoogle{
+    Google g=new Google();
+    public string search(string query){
+        return g.search(query);
+    }
+}
+class MainClass{
+    public static void Main(){
+        ProxyGoogle p=new ProxyGoogle();
+        Console.WriteLine(p.search("HTML Tutorials"));
+    }
+}
+
+
+
+
+
 
 
 
