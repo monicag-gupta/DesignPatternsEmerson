@@ -142,6 +142,39 @@ class MainClass{
 
 
 
+using System.Collections.Generic;
+using System.Linq;
+using System;
+class Emp{ 
+    public string name;
+    public void setName(string n){name=n;}
+    public virtual void display(){Console.WriteLine("Name: " + name);}
+}
+class Manager: Emp{
+    public List<Emp> team=new List<Emp>();
+    public override void display(){
+        Console.WriteLine("My name:"+name);
+        Console.WriteLine("My team:");
+        foreach(Emp e in team){
+            e.display();
+        }
+    }
+}
+
+
+class MainClass{
+    public static void Main(){
+        Emp e1=new Emp();e1.setName("John");
+        Emp e2=new Emp();e2.setName("Jane");
+        Emp e3=new Emp();e3.setName("Bob");
+        Manager m1=new Manager();m1.setName("Rahul");
+        m1.team.Add(e1);m1.team.Add(e2);m1.team.Add(e3);
+        m1.display();
+        
+    }
+}
+
+
 
 
 
