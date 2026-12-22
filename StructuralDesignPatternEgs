@@ -326,6 +326,46 @@ class MainClass
 
 
 
+using System;
+interface IImage {
+    void Display();
+}
+class RealImage : IImage {
+    private readonly string filename;
+    public RealImage(string name) {
+        filename = name;
+        Console.WriteLine("Loading " + filename);
+    }
+    public void Display() => Console.WriteLine("Displaying " + filename);
+}
+class ImageProxy : IImage {
+    private readonly string filename;
+    private RealImage? image;
+    public ImageProxy(string name) {
+        filename = name;
+    }
+    public void Display() {
+        image ??= new RealImage(filename);
+        image.Display();
+    }
+}
+class MainClass{
+    public static void Main(){
+        IImage image = new ImageProxy("photo.jpg");
+        image.Display();
+        image.Display();
+    }
+}
+
+
+
+
+
+
+
+
+
+
 
 
 
