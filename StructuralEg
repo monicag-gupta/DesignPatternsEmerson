@@ -307,6 +307,68 @@ class HelloWorld
 
 
 
+using System;
+using System.Threading;
+class Memento{
+    static string logtime="";
+    public static void addLogtime(string name){
+        string date = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
+        logtime +=name + " logged in at " + date + "\n";
+    }
+    public static void addLogouttime(string name){
+        string date = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
+        logtime +=name + " logged out at " + date + "\n";
+    }
+    public static void display(){
+        Console.WriteLine(logtime);
+    }
+}
+class Login{
+    bool LoggedInState;
+    string name;
+    public Login(string n){name=n;}
+    public void LoggedIn(){
+        if(!LoggedInState) Memento.addLogtime(name);
+        LoggedInState=true;
+    }
+    public bool retState(){return LoggedInState;}
+    public void LoggedOut(){
+        if(LoggedInState) Memento.addLogouttime(name);
+        LoggedInState=false;
+    }
+    
+}
+
+
+class HelloWorld
+{
+    static void Main()
+    {
+        Login l=new Login("John");
+        l.LoggedIn();
+        Console.WriteLine((l.retState())?"Logged In":"Logged Out");
+        Thread.Sleep(5000);
+        l.LoggedIn();
+        l.LoggedIn();
+        Console.WriteLine((l.retState())?"Logged In":"Logged Out");
+        Thread.Sleep(5000);
+        l.LoggedOut();
+        Console.WriteLine((l.retState())?"Logged In":"Logged Out");
+        l.LoggedIn();
+        Console.WriteLine((l.retState())?"Logged In":"Logged Out");
+        Memento.display();   
+    }
+}
+
+
+
+
+
+
+
+
+
+
 
 
 
