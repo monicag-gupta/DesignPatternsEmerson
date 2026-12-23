@@ -40,3 +40,49 @@ class HelloWorld {
     new A(s).fnA().fnB().fnC();
   }
 }
+
+
+
+using System;
+class I{
+    string s;
+    public I(string ss){s=ss;}
+    public virtual string getS(){return s;}
+}
+class Sort{
+    string s;
+    public Sort(string str){
+        s= str+" Sorted..";
+    }
+    public I fnSort(){
+        return new I(s);
+    }
+}
+class Limit{
+    string s;
+    public Limit(string str){
+        s= str+" Limiting chars...";
+    }
+    public I fnLimit(){
+        return new I(s);
+    }
+}
+class Terminate{
+    public Terminate(string str){
+        Console.WriteLine(str);
+    }
+}
+
+class HelloWorld {
+  static void Main() {
+    Console.WriteLine("Enter a string:");
+    string s=Console.ReadLine();
+    new Terminate(new Limit(new Sort(new I(s).getS()).fnSort().getS()).fnLimit().getS());
+  }
+}
+
+
+
+
+
+
