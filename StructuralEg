@@ -1,0 +1,42 @@
+using System;
+class A{
+    string s;
+    public A(string str){
+        s= str+" partially handled by A";
+    }
+    public B fnA(){
+        Console.WriteLine("I am in A with s:"+s);
+        return new B(s);
+    }
+}
+class B{
+    string s;
+    public B(string str){
+        s= str+" partially handled by B";
+    }
+    public C fnB(){
+        Console.WriteLine("I am in B with s:"+s);
+        return new C(s);
+    }
+}
+class C{
+    string s;
+    public C(string str){
+        s= str+" Lastly handled by C";
+    }
+    public void fnC(){
+        Console.WriteLine("I am in C with s:"+s);
+  }
+}
+
+class HelloWorld {
+  static void Main() {
+    Console.WriteLine("Enter a string:");
+    string s=Console.ReadLine();
+    // A a=new A(s);
+    // B b=a.fnA();
+    // C c=b.fnB();
+    // c.fnC();
+    new A(s).fnA().fnB().fnC();
+  }
+}
