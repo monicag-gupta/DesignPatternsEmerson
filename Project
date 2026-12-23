@@ -1,0 +1,19 @@
+Project objective
+Develop a modular e-commerce order-processing application that demonstrates the integration of behavioral design patterns and previously learned OOP, Dependency Injection, Creational and Structural Design Patterns.
+Business requirements
+The system must support:
+Product catalogue browsing.
+Shopping cart management.
+Order validation.
+Multiple payment methods.
+Shipping cost calculation.
+Order placement and processing.
+Customer notifications.
+Order status transitions.
+Cancellation and refund workflows.
+Reporting and audit history.
+
+
+
+
+
