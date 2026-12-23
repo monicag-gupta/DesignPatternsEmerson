@@ -108,6 +108,41 @@ new cmdLine().dir();
 
 
 
+using System;
+class Prg{
+    public string run(){
+        Console.WriteLine("Enter a string:");
+        string s=Console.ReadLine();
+        return s;
+    }
+}
+class InterpreterClass{
+    Prg p;
+    public InterpreterClass(Prg prg){p=prg;}
+    public void Interpreted(){
+        string s=p.run();
+        s="Interpreted .."+s+"\n\n";
+        string str=s;
+        foreach (char ch in str)
+        {
+            Console.WriteLine(ch + " = " + (int)ch);
+        }
+    }
+}
+class HelloWorld {
+  static void Main() {
+    Prg p=new Prg();
+    new InterpreterClass(p).Interpreted();
+  }
+}
+
+
+
+
+
+
+
+
 
 
 
