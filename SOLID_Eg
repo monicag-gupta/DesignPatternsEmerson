@@ -198,6 +198,43 @@ class HelloWorld {
 
 
 
+using System;
+interface IHotDrink{
+    void prepare();
+}
+class Tea:IHotDrink{
+    public void prepare(){
+        Console.WriteLine("Prepare Tea");
+    }
+}
+class Soup:IHotDrink{
+    public void prepare(){
+        Console.WriteLine("Prepare Soup");
+    }
+}
+class Coffee:IHotDrink{
+    public void prepare(){
+        Console.WriteLine("Prepare Coffee");
+    }
+}
+class Restaurant{
+    IHotDrink t;
+    public Restaurant(IHotDrink d){ t=d;}
+    public void serve(){
+        t.prepare();
+        Console.WriteLine("Serve Customer!");
+    }
+}
+class HelloWorld {
+  static void Main() {
+      Restaurant r1=new Restaurant(new Soup());
+      r1.serve();
+  }
+}
+
+
+
+
 
 
 
