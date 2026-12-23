@@ -1,0 +1,57 @@
+The module uses C++ as the primary teaching language, with comparative examples in C#, Python, Java and JavaScript. 
+Some code examples omit imports or enclosing entry-point methods for readability. 
+The examples have not been independently compiled and execution-tested across all five languages. 
+The interactive demonstrations are educational simulations, and the integrated C++ capstone implements five of the eleven behavioral patterns, with the remaining patterns provided as extension exercises.
+Final takeaway: Creational patterns manage object creation, structural patterns manage object relationships, and behavioral patterns manage object collaboration. 
+Combining these three categories appropriately, together with SOLID principles and Dependency Injection, enables developers to build scalable, maintainable and testable software architectures.# SOLID Principles, Anti-Patterns, Low-Level Design and UML
+Technologies: C++, C#, Python, Java and JavaScript
+This module brings together everything we have covered so far: Object-Oriented Programming, Dependency Injection and the 23 Gang of Four Design Patterns.
+
+
+
+
+
+# **23 Gang of Four (GoF) Design Patterns**
+
+## **1. Creational Design Patterns (5)**
+
+*Deal with object creation mechanisms.*
+
+- **Singleton:** Ensures a class has only one instance and provides a global access point to it.
+- **Factory Method:** Defines an object creation method while allowing subclasses to decide which class to instantiate.
+- **Abstract Factory:** Creates families of related objects without specifying their concrete classes.
+- **Builder:** Constructs complex objects step by step, separating construction from representation.
+- **Prototype:** Creates new objects by cloning existing objects.
+
+## **2. Structural Design Patterns (7)**
+
+*Deal with the composition and organization of classes and objects.*
+
+- **Adapter:** Converts an incompatible interface into an interface expected by the client.
+- **Bridge:** Separates abstraction from implementation so both can evolve independently.
+- **Composite:** Organizes objects into tree structures and treats individual and composite objects uniformly.
+- **Decorator:** Dynamically adds new behavior to an object without modifying its class.
+- **Facade:** Provides a simplified interface to a complex subsystem.
+- **Flyweight:** Reduces memory consumption by sharing common object state across multiple objects.
+- **Proxy:** Provides a substitute object to control access to another object.
+
+## **3. Behavioral Design Patterns (11)**
+
+*Deal with object communication, interaction, and responsibility distribution.*
+
+- **Chain of Responsibility:** Passes a request through a chain of handlers until it is handled.
+- **Command:** Encapsulates a request as an object, enabling queuing, logging, and undo operations.
+- **Interpreter:** Defines a grammar and interprets expressions written in that grammar.
+- **Iterator:** Provides sequential access to collection elements without exposing their internal representation.
+- **Mediator:** Centralizes communication between objects to reduce direct dependencies.
+- **Memento:** Captures and restores an object's previous state without violating encapsulation.
+- **Observer:** Automatically notifies dependent objects whenever a subject's state changes.
+- **State:** Allows an object to change its behavior when its internal state changes.
+- **Strategy:** Encapsulates interchangeable algorithms and allows their selection at runtime.
+- **Template Method:** Defines the skeleton of an algorithm while allowing subclasses to customize specific steps.
+- **Visitor:** Adds new operations to an existing object structure without modifying its element classes.
+
+
+
+
+
