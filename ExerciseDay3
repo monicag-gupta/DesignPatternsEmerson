@@ -1,0 +1,189 @@
+The following exercises are primarily structured for C++ but can also be implemented using C#, Python, Java and JavaScript.
+Exercise 1: Chain of Responsibility — IT support ticket escalation
+Beginner: 30 minutes
+An IT support organization has four levels of technical support:
+Implementation requirements:
+Create an abstract SupportHandler class.
+Implement all four support levels.
+Allow handlers to forward unresolved tickets.
+Return an unresolved status when no suitable handler exists.
+Record the escalation history.
+Expected output:
+L1: Escalating ticket
+L2: Escalating ticket
+L3: Issue resolved
+
+
+
+
+Exercise 2: Command — Smart home automation
+Intermediate : 45 minutes
+Implement a smart home controller that supports commands for lights, fans and air conditioners.
+class Command {
+public:
+    virtual void execute() = 0;
+    virtual void undo() = 0;
+    virtual ~Command() = default;
+};
+Requirements:
+Implement LightOnCommand and LightOffCommand.
+Implement fan speed commands.
+Maintain a command history.
+Support undo.
+Add a macro command that contains multiple commands.
+Challenge: Ensure undo restores the actual previous device state, rather than blindly reversing the last action.
+
+
+
+
+
+Exercise 3: Interpreter — Discount eligibility engine
+Intermediate: 45 minutes
+Build a simple rule engine supporting expressions such as:
+PREMIUM AND NEW_CUSTOMER
+STUDENT OR EMPLOYEE
+Requirements:
+Define an Expression abstraction.
+Implement terminal expressions.
+Implement AndExpression.
+Implement OrExpression.
+Evaluate nested expressions against customer attributes.
+Challenge: Implement a NotExpression and a small parser that converts a defined textual grammar into expression objects.
+
+
+
+
+
+
+Exercise 4: Iterator — Course catalogue traversal
+Beginner: 30 minutes
+A learning platform contains a catalogue of courses.
+Requirements:
+Build a custom CourseCollection.
+Implement an iterator supporting hasNext() and next().
+Traverse courses in their original order.
+Implement an alternative iterator that filters courses by category.
+Handle attempts to traverse beyond the end.
+Expected output:
+Course 1: Python Fundamentals
+Course 2: Object-Oriented Programming
+Course 3: Software Design Patterns
+
+
+
+Exercise 5: Mediator — Employee collaboration system
+Intermediate: 45 minutes
+Create a collaboration platform connecting employees from HR, Finance, IT and Operations.
+Requirements:
+Define a CommunicationMediator.
+Register participating departments.
+Support direct and group messages.
+Ensure departments do not need references to every other department.
+Create a message log.
+Handle messages addressed to unregistered departments.
+Challenge: Implement role-based communication groups.
+
+
+
+
+Exercise 6: Observer — Product availability notification
+Beginner: 30 minutes
+Requirements:
+Create a Product subject.
+Define an Observer interface.
+Implement email and SMS observers.
+Allow customers to subscribe and unsubscribe.
+Notify observers when stock becomes available.
+Avoid sending duplicate notifications for an unchanged availability state.
+Expected output:
+Product restocked: Wireless headphones
+Email notification sent to Rahul
+SMS notification sent to Priya
+
+
+
+
+Exercise 7: Memento — Text editor with undo and redo
+Intermediate: 45 minutes
+Requirements:
+Create an Editor class.
+Create immutable state snapshots.
+Build a history manager.
+Implement save, undo and redo.
+Clear obsolete redo history when new edits are made after undo.
+Limit the history size.
+
+
+
+
+Exercise 8: State — Automated vending machine
+Advanced: 60 minutes
+Machine state : Ready
+Available products: 5Insert ₹20DispenseCancel
+Insert a simulated ₹20 coin.
+Reset and restock
+Requirements:
+Create separate state classes for Ready, Paid, Dispensing and SoldOut.
+Implement valid state transitions.
+Prevent dispensing products before payment.
+Allow cancellation before dispensing.
+Handle restocking.
+Write unit tests for invalid transitions.
+The interactive example combines dispensing into one simulated transition for simplicity.
+
+
+
+
+
+Exercise 9: Strategy — Dynamic shipping calculation
+Beginner: 30 minutes
+Implement multiple shipping algorithms:
+Standard shipping.
+Express shipping.
+International shipping.
+Free promotional shipping.
+Requirements:
+Define a ShippingStrategy interface.
+Implement separate algorithms.
+Supply the selected strategy using Dependency Injection.
+Validate parcel weight.
+Introduce another shipping algorithm without modifying the existing context class.
+
+
+
+
+Exercise 10: Visitor — Financial reporting operations
+Advanced : 60 minutes
+Build a product catalogue supporting multiple operations.
+Implement:
+DiscountVisitor
+TaxVisitor
+InventoryReportVisitor
+Each visitor should perform an appropriate operation for each product type.
+Challenge: Introduce a new visitor without modifying existing product classes. Then introduce a new product type and observe the required changes across visitors.
+
+
+
+
+Exercise 11: Template Method — Automated report generation
+Intermediate: 45 minutes
+Every report follows this process:
+Collect data
+Validate data
+Process data
+Format report
+Export report
+Requirements:
+Create an abstract ReportGenerator.
+Define the fixed report-generation workflow.
+Implement PDFReportGenerator.
+Implement CSVReportGenerator.
+Implement HTMLReportGenerator.
+Add optional pre-processing and post-processing hooks.
+ 
+
+
+
+
+
+
