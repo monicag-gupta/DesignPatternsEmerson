@@ -506,6 +506,38 @@ class HelloWorld
 
 
 
+using System;
+class TemplateEmployee{
+    protected string name;
+    protected int eid;
+    public string getDetails(){
+        return name + " has empid: " + eid;
+    }
+    public void setDetails(string n, int i){name=n;eid=i;}
+}
+class Employee: TemplateEmployee{
+    public Employee(){
+        setDetails("John",101);
+    }
+    public void display(){
+        Console.WriteLine(getDetails());
+    }
+}
+class HelloWorld
+{
+    static void Main()
+    {
+        Employee e=new Employee();
+        e.display();
+    }
+}
+
+
+
+
+
+
+
 
 
 
