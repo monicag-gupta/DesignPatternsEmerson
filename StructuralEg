@@ -273,6 +273,45 @@ class HelloWorld
 
 
 
+using System;
+using System.Threading;
+class Memento{
+    static string logtime="";
+    public static void addLogtime(string name){
+        string date = DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss");
+        logtime +=name + " logged in at " + date + "\n";
+    }
+    public static void display(){
+        Console.WriteLine(logtime);
+    }
+}
+class Login{
+    public Login(string name){
+        Memento.addLogtime(name);
+    }
+}
+
+
+class HelloWorld
+{
+    static void Main()
+    {
+        new Login("John");
+        Thread.Sleep(10000);
+        new Login("Jane");
+        Memento.display();
+    }
+}
+
+
+
+
+
+
+
+
+
+
 
 
 
