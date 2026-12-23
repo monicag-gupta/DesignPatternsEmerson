@@ -168,5 +168,37 @@ class HelloWorld {
 
 
 
+using System;
+interface TemperaterConverter{
+    double Celcius2F(double C);
+    double F2C(double f);
+}
+interface DistanceConverter{
+    double Feet2Meter(double feet);
+    double Meter2KM(double Meter);
+
+}
+class TempConverter:TemperaterConverter{
+    public double Celcius2F(double C){
+        Console.WriteLine("Celcius 2 Feirenit");
+        return C*32;
+    }
+    public double F2C(double f){
+        Console.WriteLine("Feirenit 2 Celcius");
+        return f/32;
+    }
+}
+class HelloWorld {
+  static void Main() {
+      TempConverter c=new TempConverter();
+      c.Celcius2F(32);
+  }
+}
+
+
+
+
+
+
 
 
