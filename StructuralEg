@@ -366,6 +366,101 @@ class HelloWorld
 
 
 
+using System;
+using System.Collections.Generic;
+
+class Strategy{
+    static List<int> BubbleSort(List<int> list)
+    {
+        Console.WriteLine("This is BubbleSort");
+        int n = list.Count;
+    
+        for (int i = 0; i < n - 1; i++)
+        {
+            for (int j = 0; j < n - i - 1; j++)
+            {
+                if (list[j] > list[j + 1])
+                {
+                    int temp = list[j];
+                    list[j] = list[j + 1];
+                    list[j + 1] = temp;
+                }
+            }
+        }
+        return list;
+    }
+    static List<int> MergeSort(List<int> list)
+    {
+        
+        if (list.Count <= 1)
+            return list;
+    
+        int mid = list.Count / 2;
+    
+        List<int> left = list.GetRange(0, mid);
+    
+        List<int> right = list.GetRange(mid, list.Count - mid);
+    
+        left = MergeSort(left);
+        right = MergeSort(right);
+    
+        return Merge(left, right);
+    }
+    
+    static List<int> Merge(List<int> left, List<int> right)
+    {
+        List<int> result = new List<int>();
+    
+        int i = 0, j = 0;
+    
+        while (i < left.Count && j < right.Count)
+        {
+            if (left[i] <= right[j])
+                result.Add(left[i++]);
+            else
+                result.Add(right[j++]);
+        }
+    
+        while (i < left.Count)
+            result.Add(left[i++]);
+    
+        while (j < right.Count)
+            result.Add(right[j++]);
+    
+        return result;
+    }
+    public static List<int> sortStrategy(List<int> list){
+        if(list.Count > 10){
+            Console.WriteLine("This is MergeSort");
+            return MergeSort(list);
+        }
+        else
+            return BubbleSort(list);
+    }
+    // static string ConvertToString(List<int> list) => string.Join(",", list);
+}
+
+
+class HelloWorld
+{
+    static void Main()
+    {
+        List<int> list=new List<int>();
+        // list.AddRange(new int[] { 1, 2, 3, 4, 5, 6, 10, 30, 8, 40, 9 });
+        list.AddRange(new int[] { 10, 30, 8, 40, 9 });
+        Console.WriteLine("Original list:\n"+string.Join(",", list));
+        List<int> sortedList= Strategy.sortStrategy(list);
+        Console.WriteLine("Sorted list:\n"+string.Join(",", sortedList));
+        
+    }
+}
+
+
+
+
+
+
+
 
 
 
