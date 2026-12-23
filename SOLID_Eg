@@ -101,3 +101,72 @@ class HelloWorld {
 
 
 
+
+In Liskov:
+
+using System;
+using System.Collections.Generic;
+class Bird{
+    public virtual void eat(){
+        Console.WriteLine("Bird is eating");
+    }
+}
+class FlyingBird: Bird{
+    public virtual void fly(){
+        Console.WriteLine("Bird is Flying");
+    }
+}
+
+class Parrot:FlyingBird{
+    public override void fly(){
+        Console.WriteLine("Parrot is Flying");
+    }
+    public override void eat(){
+        Console.WriteLine("Parrot is eating");
+    }
+}
+class Peigon:FlyingBird{
+    public override void fly(){
+        Console.WriteLine("Peigon is Flying");
+    }
+    public override void eat(){
+        Console.WriteLine("Peigon is eating");
+    }
+}
+class Penguin:Bird{
+    // public override void fly(){
+    //     throw new Exception("Penguin does not Fly");
+    //     // Console.WriteLine("Penguin does not Fly");
+    // }
+    public override void eat(){
+        Console.WriteLine("Penguin is eating");
+    }
+}
+class ClientCode{
+    public static void fn(Bird b){
+        if(b is FlyingBird){
+            FlyingBird bb=(FlyingBird)b;
+            bb.fly();
+        }
+        else
+            Console.WriteLine("Flightless Bird");
+        b.eat();
+    }
+}
+class HelloWorld {
+  static void Main() {
+      List<Bird> birds=new List<Bird>();
+      birds.Add(new Parrot());
+      birds.Add(new Peigon());
+      birds.Add(new Penguin());
+      birds.Add(new Parrot());
+      foreach(Bird b in birds) ClientCode.fn(b);
+  }
+}
+
+
+
+
+
+
+
