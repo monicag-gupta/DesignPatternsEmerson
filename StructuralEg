@@ -86,3 +86,29 @@ class HelloWorld {
 
 
 
+using System;
+class cmdLine{
+    public void dir(){
+        new ReadFolder();
+        Console.WriteLine("Print folder content");
+    }
+}
+class ReadFolder{
+    public ReadFolder(){Console.WriteLine("Read Folder");}
+}
+class HelloWorld {
+  static void Main() {
+new cmdLine().dir();
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
