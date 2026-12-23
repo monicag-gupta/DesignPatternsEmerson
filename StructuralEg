@@ -463,6 +463,50 @@ class HelloWorld
 
 
 
+using System;
+class Game{
+    public int money;
+    public string result;
+}
+class Observer{
+    Game g;
+    public Observer(Game gg){g=gg;}
+    public void notification(){
+        string s=g.result;
+        Console.WriteLine("From observer: Result: "+s);
+    }
+}
+class Visitor{
+    Game g;
+    public Visitor(Game gg){g=gg;}
+    public void notification(){
+        string s=g.result;
+        if(g.result.Equals("Win")) g.money *= 2;
+        Console.WriteLine("From Visitor: Result: " + s + " and money is : "+ g.money);
+    }
+}
+
+
+class HelloWorld
+{
+    static void Main()
+    {
+       Game g=new Game();
+       g.result = "Win";
+       g.money=1000;
+       Console.WriteLine("From Main: result: "+ g.result + " Money : "+ g.money);
+       new Observer(g).notification();
+       new Visitor(g).notification();
+        
+    }
+}
+
+
+
+
+
+
+
 
 
 
