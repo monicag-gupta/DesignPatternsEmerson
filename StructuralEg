@@ -225,6 +225,60 @@ class HelloWorld
 
 
 
+using System;
+class Hindi{
+    public string hinditext(){
+        string h="Namaskar, kaise hain aap?";
+        return h;
+    }
+}
+class Assamese{
+     public string assamesetext(){
+        string h="Moi bhale aasu, aapuni kainekua?";
+        return h;
+    }
+}
+class English{
+    string s;
+    public void getEnglish(string e){s=e;}
+}
+class Mediator{
+    public string fromHindi(Hindi h, English e){
+        string t=h.hinditext();
+        t+="\nis translated into\nHello, How are you?\n\n";
+        e.getEnglish(t);
+        return t;
+    }
+    public string fromAssamese(Assamese h){
+        string t=h.assamesetext();
+        t+="\nis translated into\nI am fine, What about you?\n\n";
+        return t;
+    }
+}
+
+
+class HelloWorld
+{
+    static void Main()
+    {
+        Mediator m=new Mediator();
+        Console.WriteLine("Hindi to English:\n"+m.fromHindi(new Hindi(),new English()));
+        Console.WriteLine("Assamese to English:\n"+m.fromAssamese(new Assamese()));
+       
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
